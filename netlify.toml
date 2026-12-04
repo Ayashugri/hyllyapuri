@@ -1,0 +1,39 @@
+# Hyllyapuri: sivu ja API samassa Netlify-sivustossa.
+#
+# Tämä asetus julkaisee JULKISEN KOKEILUVERSION (keksityt tuotteet, PIN 1234, mitään ei tallenneta).
+# Oikeaan käyttöön: poista alta PRODUCTS_CSV, DEMO_MODE ja VITE_DEMO, ja aseta STAFF_PIN
+# Netlifyn ympäristömuuttujiin (ei tähän tiedostoon).
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+  # STAFF_PIN on lyhyt numerosarja, joten sama numero esiintyy sattumalta tuotelistan
+  # viivakoodeissa ja hinnoissa. Netlifyn salaisuustarkistus pysäyttäisi siksi jokaisen
+  # buildin. PIN luetaan vain funktiossa ajon aikana (process.env), eikä sitä paketoida mihinkään.
+  SECRETS_SCAN_OMIT_KEYS = "STAFF_PIN"
+  # Kokeiluversio:
+  PRODUCTS_CSV = "demo/tuotteet.csv"
+  DEMO_MODE = "1"
+  VITE_DEMO = "1"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob: mediastream:; connect-src 'self'; worker-src 'self' blob:; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+    Permissions-Policy = "camera=(self), microphone=(self), geolocation=()"
+    Referrer-Policy = "no-referrer"
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

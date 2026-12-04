@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.netlify/
+server/generated/
+__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example
+.DS_Store
+public/ocr/
+.claude/
+# Oma kassajärjestelmän vienti: oikeat hinnat eivät kuulu GitHubiin.
+backend/

@@ -1,0 +1,1605 @@
+:root {
+  --bg: #0b0b0c;
+  --surface: #151517;
+  --surface-raised: #1d1d20;
+  --line: #2c2c30;
+  --text: #f4f4f5;
+  --text-dim: #a1a1aa;
+  --accent: #ff4040;
+  --accent-strong: #e02e2e;
+  --accent-soft: rgba(255, 64, 64, 0.14);
+  --ok: #4fd18b;
+  --ok-soft: rgba(79, 209, 139, 0.16);
+  --placeholder: #6b6b73;
+  --warn: #ffb454;
+  --radius: 18px;
+  --radius-small: 12px;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  font-size: 16px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+}
+
+h1,
+h2,
+p,
+ul {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* --- Runko ---------------------------------------------------------------- */
+
+.shell {
+  width: 100%;
+  max-width: 480px;
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: calc(env(safe-area-inset-top) + 14px) calc(env(safe-area-inset-right) + 16px)
+    calc(env(safe-area-inset-bottom) + 20px) calc(env(safe-area-inset-left) + 16px);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.shell-center {
+  justify-content: center;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.brand-mark {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  color: var(--accent);
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.demo-note {
+  margin: 0 0 18px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--text-dim);
+}
+
+.demo-note strong {
+  color: var(--text);
+}
+
+.brand-mark-large {
+  width: 72px;
+  height: 72px;
+  border-radius: 20px;
+  font-size: 42px;
+  margin-bottom: 18px;
+}
+
+.brand-name,
+.eyebrow {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.brand-title {
+  font-size: 20px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+.topbar-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.topbar-actions .icon-button {
+  width: 40px;
+  height: 40px;
+}
+
+.brand-name {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.brand > div {
+  min-width: 0;
+}
+
+.icon-button.is-active {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.reporter {
+  font-size: 13.5px;
+  color: var(--text-dim);
+}
+
+.user-item {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 16px;
+}
+
+.user-form {
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.user-form .text-input {
+  margin-bottom: 12px;
+}
+
+.user-form .message {
+  margin-top: 0;
+  min-height: 20px;
+}
+
+.pin-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.pin-row .text-input {
+  flex: 1;
+  min-width: 0;
+  margin-bottom: 0;
+  font-family: var(--mono);
+  font-size: 18px;
+  letter-spacing: 0.12em;
+}
+
+.pin-row .button {
+  flex: none;
+}
+
+.pin-reveal {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px;
+  border-radius: var(--radius);
+  border: 1px solid rgba(79, 209, 139, 0.4);
+  background: var(--surface);
+  text-align: center;
+}
+
+.pin-reveal strong {
+  font-family: var(--mono);
+  font-size: 34px;
+  letter-spacing: 0.18em;
+}
+
+.pin-reveal .button {
+  margin-top: 8px;
+}
+
+.price-status {
+  padding: 14px 16px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  font-size: 16px;
+}
+
+.upload-help {
+  margin: -4px 0 14px;
+}
+
+.file-pick {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 56px;
+  margin-bottom: 12px;
+  padding: 0 16px;
+  border-radius: 14px;
+  border: 1px dashed var(--line);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.file-pick span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.file-pick input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.file-pick:focus-within {
+  border-color: var(--accent);
+}
+
+.upload-done {
+  justify-content: center;
+  font-size: 17px;
+}
+
+.upload-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 15px;
+}
+
+.pin-reveal .upload-summary strong {
+  font-family: inherit;
+  font-size: inherit;
+  letter-spacing: normal;
+}
+
+.footnote {
+  text-align: center;
+  font-size: 12px;
+  color: var(--text-dim);
+}
+
+.banner {
+  padding: 12px 14px;
+  border-radius: var(--radius-small);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-strong);
+  font-size: 14px;
+}
+
+/* --- Painikkeet ----------------------------------------------------------- */
+
+.button {
+  min-height: 52px;
+  padding: 0 20px;
+  border-radius: 14px;
+  border: 1px solid transparent;
+  font-size: 16px;
+  font-weight: 600;
+  transition:
+    background-color 0.15s,
+    transform 0.1s,
+    opacity 0.15s;
+}
+
+.button:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.button-primary {
+  background: var(--accent);
+  color: #fff;
+}
+
+.button-primary:hover:not(:disabled) {
+  background: var(--accent-strong);
+}
+
+.button-quiet {
+  min-height: 46px;
+  background: transparent;
+  border-color: var(--line);
+  color: var(--text-dim);
+  font-size: 15px;
+}
+
+.button-quiet:hover {
+  background: var(--surface);
+  color: var(--text);
+}
+
+.icon-button {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text-dim);
+}
+
+.icon-button:hover {
+  color: var(--text);
+}
+
+.icon-button-small {
+  width: 36px;
+  height: 36px;
+  border: none;
+  background: transparent;
+}
+
+/* --- Kirjautuminen -------------------------------------------------------- */
+
+.login {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding-bottom: 8vh;
+}
+
+.login-title {
+  margin: 4px 0 30px;
+  font-size: 28px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+
+.field-label {
+  align-self: stretch;
+  margin-bottom: 8px;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-dim);
+}
+
+.pin-input {
+  width: 100%;
+  height: 64px;
+  padding: 0 16px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  font-family: var(--mono);
+  font-size: 28px;
+  letter-spacing: 0.4em;
+  text-align: center;
+  transition: border-color 0.15s;
+}
+
+.pin-input::placeholder {
+  color: var(--placeholder);
+}
+
+.pin-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+
+.login .button {
+  width: 100%;
+  margin-top: 12px;
+}
+
+.message {
+  min-height: 22px;
+  margin-top: 14px;
+  font-size: 14px;
+  color: var(--text-dim);
+}
+
+.message-error {
+  color: #ff8080;
+}
+
+/* --- Välilehdet ----------------------------------------------------------- */
+
+/* Valikko on kiinnitetty ruudun alareunaan. */
+.tabs {
+  position: fixed;
+  z-index: 10;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 480px;
+  display: grid;
+  /* Sarakkeita on yhtä monta kuin valikossa on kohtia (työntekijällä ja esihenkilöllä eri määrä). */
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 2px;
+  padding: 6px calc(env(safe-area-inset-right) + 6px) calc(env(safe-area-inset-bottom) + 6px)
+    calc(env(safe-area-inset-left) + 10px);
+  background: rgba(14, 14, 16, 0.94);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-top: 1px solid var(--line);
+}
+
+/* Tilaa valikolle, ettei se peitä sivun loppua. */
+.shell:has(.tabs) {
+  padding-bottom: calc(env(safe-area-inset-bottom) + 92px);
+}
+
+.tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-height: 56px;
+  padding: 6px 2px;
+  border: none;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--text-dim);
+  font-size: 12px;
+  font-weight: 600;
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+}
+
+.tab-icon {
+  position: relative;
+  display: grid;
+}
+
+.badge {
+  position: absolute;
+  top: -6px;
+  left: 14px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 9px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 18px;
+  text-align: center;
+}
+
+.tab[aria-selected="true"] {
+  background: var(--surface-raised);
+  color: var(--text);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.tab[aria-selected="true"] svg {
+  color: var(--accent);
+}
+
+/* --- Kamera --------------------------------------------------------------- */
+
+.viewfinder {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  max-height: 46dvh;
+  transition: max-height 0.2s ease;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: #050505;
+  overflow: hidden;
+}
+
+/* Kun tulos on näkyvissä, kamera pienenee, jotta hinta ja painikkeet mahtuvat ruudulle. */
+.viewfinder-compact {
+  aspect-ratio: 16 / 9;
+  max-height: 26dvh;
+}
+
+.viewfinder-compact .reticle {
+  inset: 22% 14%;
+}
+
+.viewfinder-compact .viewfinder-hint {
+  display: none;
+}
+
+.viewfinder-compact .viewfinder-state {
+  gap: 8px;
+  padding: 12px;
+  font-size: 13.5px;
+}
+
+.viewfinder-compact .viewfinder-state .button {
+  min-height: 40px;
+  font-size: 14px;
+}
+
+.viewfinder video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.viewfinder video.is-hidden {
+  visibility: hidden;
+}
+
+.reticle {
+  position: absolute;
+  inset: 28% 9%;
+  border-radius: 14px;
+  box-shadow: 0 0 0 100vmax rgba(0, 0, 0, 0.42);
+  background:
+    linear-gradient(var(--accent), var(--accent)) top left / 26px 3px,
+    linear-gradient(var(--accent), var(--accent)) top left / 3px 26px,
+    linear-gradient(var(--accent), var(--accent)) top right / 26px 3px,
+    linear-gradient(var(--accent), var(--accent)) top right / 3px 26px,
+    linear-gradient(var(--accent), var(--accent)) bottom left / 26px 3px,
+    linear-gradient(var(--accent), var(--accent)) bottom left / 3px 26px,
+    linear-gradient(var(--accent), var(--accent)) bottom right / 26px 3px,
+    linear-gradient(var(--accent), var(--accent)) bottom right / 3px 26px;
+  background-repeat: no-repeat;
+  pointer-events: none;
+}
+
+.laser {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  top: 50%;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  box-shadow: 0 0 10px var(--accent);
+  animation: sweep 2.2s ease-in-out infinite;
+}
+
+@keyframes sweep {
+  0%,
+  100% {
+    top: 12%;
+  }
+  50% {
+    top: 88%;
+  }
+}
+
+.viewfinder-hint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 12px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.86);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+  pointer-events: none;
+}
+
+.overlay-button {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(11, 11, 12, 0.62);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #fff;
+}
+
+.overlay-button.is-on {
+  background: #fff;
+  color: #111;
+}
+
+.viewfinder-state {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 24px;
+  text-align: center;
+  font-size: 15px;
+  color: var(--text-dim);
+}
+
+.viewfinder-state svg {
+  width: 34px;
+  height: 34px;
+}
+
+.spinner {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 3px solid var(--line);
+  border-top-color: var(--accent);
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* --- Tulos ---------------------------------------------------------------- */
+
+.result {
+  padding: 14px 16px 18px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  animation: rise 0.18s ease-out;
+}
+
+/* Tila näkyy pienestä merkistä: vihreä = löytyi, punainen = ei löytynyt. */
+.status {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+}
+
+.status svg {
+  width: 15px;
+  height: 15px;
+  stroke-width: 3;
+}
+
+.status-found {
+  background: var(--ok-soft);
+  color: var(--ok);
+}
+
+.status-notfound {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.result-id {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.result-error {
+  border-color: var(--accent-strong);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+.result-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: -4px -8px 2px 0;
+}
+
+.barcode {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  letter-spacing: 0.04em;
+  color: var(--text-dim);
+}
+
+/* --- Tuotekuva ------------------------------------------------------------- */
+
+.result-main {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.result-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.product-photo-wrap {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 96px;
+}
+
+.product-photo {
+  display: grid;
+  place-items: center;
+  width: 96px;
+  height: 96px;
+  border-radius: var(--radius-small);
+  border: 1px solid var(--line);
+  background: #fff;
+  object-fit: contain;
+}
+
+.product-photo.skeleton {
+  border: none;
+}
+
+.product-photo-add {
+  position: relative;
+  gap: 4px;
+  align-content: center;
+  border-style: dashed;
+  background: var(--bg);
+  color: var(--text-dim);
+  font-size: 12px;
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
+}
+
+.product-photo-add svg {
+  width: 22px;
+  height: 22px;
+}
+
+.product-photo-add input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.product-photo-add.is-busy {
+  opacity: 0.6;
+}
+
+.photo-source {
+  font-size: 10px;
+  color: var(--text-dim);
+  text-align: center;
+  line-height: 1.2;
+}
+
+.photo-remove-link,
+.photo-remove button {
+  border: none;
+  background: none;
+  padding: 0;
+  color: var(--text-dim);
+  font-size: 11px;
+  text-decoration: underline;
+}
+
+.photo-remove {
+  font-size: 11px;
+  color: var(--warn);
+  text-align: center;
+}
+
+.photo-remove button {
+  color: var(--warn);
+}
+
+.photo-error {
+  font-size: 11px;
+  color: #ff8080;
+  text-align: center;
+}
+
+.product-row .product-text {
+  flex: 1;
+}
+
+.product-thumb {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  background: #fff;
+  object-fit: contain;
+}
+
+.product-thumb-empty {
+  background: var(--bg);
+  border: 1px solid var(--line);
+}
+
+.result-name {
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.result-price {
+  margin-top: 6px;
+  font-size: clamp(44px, 14vw, 60px);
+  font-weight: 750;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+}
+
+.result-note {
+  margin-top: 8px;
+  font-size: 14px;
+  color: var(--text-dim);
+}
+
+
+/* --- Tuotekortin toiminnot ------------------------------------------------ */
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.order-row {
+  display: flex;
+  gap: 10px;
+}
+
+.order-row .button {
+  flex: 1;
+  min-width: 0;
+}
+
+.button-row {
+  display: flex;
+  gap: 10px;
+}
+
+.button-row > * {
+  flex: 1;
+  min-width: 0;
+}
+
+.button-secondary,
+.button-danger {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 14px;
+  background: var(--surface-raised);
+  border-color: var(--line);
+  color: var(--text);
+  font-size: 15px;
+  text-decoration: none;
+}
+
+.button-secondary:hover:not(:disabled) {
+  background: #26262a;
+}
+
+.button-danger {
+  background: var(--accent);
+  border-color: transparent;
+  color: #fff;
+}
+
+.button-secondary svg {
+  width: 19px;
+  height: 19px;
+  flex: none;
+}
+
+.link-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+  min-height: 44px;
+  padding: 0 4px;
+  border: none;
+  background: transparent;
+  color: var(--warn);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.link-button svg {
+  width: 19px;
+  height: 19px;
+}
+
+.link-button-center {
+  align-self: center;
+  color: var(--text-dim);
+}
+
+.confirmation {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14.5px;
+  font-weight: 550;
+  color: var(--ok);
+}
+
+.confirmation svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+
+.stepper {
+  flex: none;
+  display: flex;
+  align-items: stretch;
+  height: 48px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  overflow: hidden;
+}
+
+.stepper button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  border: none;
+  background: transparent;
+  color: var(--text);
+}
+
+.stepper button:disabled {
+  opacity: 0.35;
+}
+
+.stepper button svg {
+  width: 18px;
+  height: 18px;
+}
+
+.stepper input {
+  width: 46px;
+  border: none;
+  border-inline: 1px solid var(--line);
+  background: transparent;
+  text-align: center;
+  font-size: 17px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  outline: none;
+}
+
+.stepper:focus-within {
+  border-color: var(--accent);
+}
+
+/* --- Hintaerolomake ------------------------------------------------------- */
+
+.report-form {
+  display: flex;
+  flex-direction: column;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.report-form .message {
+  margin-top: 8px;
+  min-height: 20px;
+}
+
+.report-form .button-row {
+  margin-top: 4px;
+}
+
+.price-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 56px;
+  margin-bottom: 12px;
+  padding: 0 16px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  font-size: 24px;
+  font-weight: 650;
+  color: var(--text-dim);
+}
+
+.price-field input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: none;
+  background: transparent;
+  color: var(--text);
+  font-size: 24px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  outline: none;
+}
+
+.text-input {
+  height: 48px;
+  padding: 0 14px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  font-size: 16px;
+  outline: none;
+}
+
+.price-field:focus-within,
+.text-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+
+/* --- Tilauslista ja hintaerot --------------------------------------------- */
+
+.summary {
+  margin: 2px 2px 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-dim);
+}
+
+.order-item {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 8px 12px 16px;
+}
+
+.order-item-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.report-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 16px 16px;
+}
+
+.report-item .button {
+  margin-top: 10px;
+}
+
+.price-compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 8px;
+  font-size: 22px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.price-compare span {
+  display: flex;
+  flex-direction: column;
+  padding: 8px 12px;
+  border-radius: var(--radius-small);
+  background: var(--bg);
+  border: 1px solid var(--line);
+}
+
+.price-compare small {
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.price-compare-shelf {
+  color: var(--warn);
+  border-color: #5a4a2a !important;
+}
+
+.kind-badge {
+  align-self: flex-start;
+  margin-bottom: 4px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--ok-soft);
+  color: var(--ok);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.price-compare-single {
+  grid-template-columns: 1fr;
+}
+
+.new-product-name {
+  margin-bottom: 12px;
+  text-transform: uppercase;
+}
+
+.new-product-sent {
+  margin-top: 12px;
+}
+
+.report-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.report-actions .button {
+  margin-top: 0;
+  min-height: 48px;
+  height: auto;
+  padding: 10px 14px;
+  line-height: 1.3;
+}
+
+.manual-differs {
+  margin-top: 6px;
+  color: var(--warn);
+  text-align: left;
+}
+
+.manual-differs ul {
+  margin-top: 4px;
+  padding-left: 18px;
+  list-style: disc;
+}
+
+.report-note {
+  margin-top: 6px;
+  font-size: 14.5px;
+  color: var(--text-dim);
+  overflow-wrap: anywhere;
+}
+
+.confirm-box {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border-radius: var(--radius);
+  border: 1px solid var(--accent-strong);
+  background: var(--surface);
+  text-align: center;
+}
+
+/* --- Päiväykset ----------------------------------------------------------- */
+
+.batches {
+  margin-top: 14px;
+  padding: 10px 12px;
+  border-radius: var(--radius-small);
+  border: 1px solid var(--line);
+  background: var(--bg);
+}
+
+.batches-title {
+  margin: 0 0 6px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.batch {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: baseline;
+  gap: 10px;
+  padding: 4px 0;
+}
+
+.batch + .batch {
+  border-top: 1px solid var(--line);
+}
+
+.batch-date {
+  font-size: 17px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.batch-days {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text-dim);
+}
+
+.batch-qty {
+  font-size: 13.5px;
+  color: var(--text-dim);
+}
+
+.batch-urgent .batch-days {
+  color: var(--accent);
+}
+
+.batch-soon .batch-days {
+  color: var(--warn);
+}
+
+.link-button-plain {
+  color: var(--text);
+}
+
+.date-input {
+  margin-bottom: 10px;
+  font-size: 17px;
+  color-scheme: dark;
+}
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.chip {
+  min-height: 38px;
+  padding: 0 12px;
+  border-radius: 19px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--text-dim);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.chip.is-active {
+  border-color: var(--accent);
+  color: var(--text);
+  background: var(--accent-soft);
+}
+
+.stepper-field {
+  display: flex;
+  margin-bottom: 12px;
+}
+
+.expiry-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.group-count {
+  margin-left: 4px;
+  color: var(--text);
+}
+
+.expiry-line {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.expiry-date {
+  font-size: 22px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.expiry-days {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-dim);
+}
+
+/* Vanhentuneet ja tänään vanhenevat punaisella, pian vanhenevat keltaisella. */
+.expiry-expired .section-title,
+.expiry-today .section-title,
+.expiry-expired .expiry-days,
+.expiry-today .expiry-days {
+  color: var(--accent);
+}
+
+.expiry-soon .section-title,
+.expiry-soon .expiry-days {
+  color: var(--warn);
+}
+
+.expiry-expired .product-list,
+.expiry-today .product-list {
+  border-color: rgba(255, 64, 64, 0.45);
+}
+
+/* --- Tuotelistat ---------------------------------------------------------- */
+
+.section-title {
+  margin: 6px 2px 8px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.product-list {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.product-list li + li {
+  border-top: 1px solid var(--line);
+}
+
+.product-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  width: 100%;
+  min-height: 60px;
+  padding: 10px 16px;
+  border: none;
+  background: transparent;
+  text-align: left;
+}
+
+.product-row:hover,
+.product-row:active {
+  background: var(--surface-raised);
+}
+
+.product-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.product-name {
+  font-size: 15px;
+  font-weight: 550;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.product-price {
+  flex: none;
+  font-size: 17px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* --- Haku ----------------------------------------------------------------- */
+
+.search-field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 56px;
+  padding: 0 8px 0 16px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text-dim);
+  transition: border-color 0.15s;
+}
+
+.search-field:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+
+.search-field input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: none;
+  background: transparent;
+  color: var(--text);
+  font-size: 17px;
+  outline: none;
+  appearance: none;
+}
+
+.search-field input::placeholder {
+  color: var(--placeholder);
+}
+
+.search-field input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.mic-button {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: none;
+  border-radius: 50%;
+  background: var(--surface-raised);
+  color: var(--text);
+}
+
+.mic-button.is-listening {
+  background: var(--accent);
+  color: #fff;
+  animation: listening 1.2s ease-in-out infinite;
+}
+
+@keyframes listening {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 64, 64, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(255, 64, 64, 0);
+  }
+}
+
+.listening {
+  margin: 2px 4px 0;
+  font-size: 14px;
+  color: var(--text-dim);
+}
+
+.empty {
+  padding: 18px 8px;
+  text-align: center;
+  font-size: 14.5px;
+  color: var(--text-dim);
+}
+
+.empty-error {
+  color: #ff8080;
+}
+
+/* --- Latausluurangot ------------------------------------------------------ */
+
+.skeleton {
+  border-radius: 8px;
+  background: linear-gradient(90deg, var(--surface-raised) 25%, #2a2a2e 50%, var(--surface-raised) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.2s linear infinite;
+}
+
+.skeleton-line {
+  width: 72%;
+  height: 22px;
+  margin-top: 4px;
+}
+
+.skeleton-price {
+  width: 44%;
+  height: 52px;
+  margin-top: 12px;
+}
+
+.skeleton-row {
+  height: 60px;
+  border-radius: 0;
+}
+
+@keyframes shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .laser {
+    top: 50%;
+  }
+}
